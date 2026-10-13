@@ -69,28 +69,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-</head>
-<body>
+<link rel="stylesheet" href="refresh.css?v=20261013"></head>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
 <div class="topbar"><div class="container toprow">
 <div>LOCAL EXPERTS • PERSONAL SERVICE • PROTECTING WHAT MATTERS MOST</div>
 <div class="topright"><span>Hablamos Español</span><a class="refer-top" href="refer-a-friend.html">Refer a Friend or Family</a><a href="tel:+19566301900">☎ 956-630-1900</a></div>
 </div></div>
 
-<header class="nav"><div class="container navrow">
-<a class="brand" href="index.html" aria-label="Davila Insurance Group Home"><img alt="Davila Insurance Group" src="davila_insurance_group_logo.png"/></a>
-<button aria-label="Open menu" class="mobile" id="mobile" type="button" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
-<nav class="navlinks" id="navlinks">
-<a href="life-insurance.html">Life Insurance</a>
-<a href="health-insurance.html">Health Insurance</a>
-<a href="medicare.html">Medicare</a>
-<a href="employee-benefits.html">Employee Benefits</a>
-<a href="about.html">About Us</a>
-<a href="resources.html">Resources</a>
-<a href="contact.html">Contact</a>
-<a class="navcta" href="free-review.html">Free Coverage Review</a>
-</nav></div></header>
+<header class="nav"><div class="container navrow"><a class="brand" href="index.html" aria-label="Davila Insurance Group home"><img alt="Davila Insurance Group" src="davila-logo-2026.webp" width="235" height="76"></a><button aria-label="Open menu" aria-controls="navlinks" aria-expanded="false" class="mobile" id="mobile" type="button">☰</button><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="index.html#services">Insurance Solutions</a><a href="about.html">About Us</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a><a class="navcta" href="free-review.html">Free Coverage Review →</a></nav></div></header>
 
-<main>
+<main id="main-content">
 <section class="page-hero">
   <div class="container page-hero-grid">
     <div>
@@ -166,17 +154,14 @@
 
 <footer class="footer"><div class="container">
 <div class="footer-grid">
-<div><img class="footer-logo" src="davila_insurance_group_logo.png" alt="Davila Insurance Group"><p>Personal insurance guidance for individuals, families, and businesses in the Rio Grande Valley.</p></div>
-<div><h4>Insurance</h4><a href="life-insurance.html">Life Insurance</a><a href="health-insurance.html">Health Insurance</a><a href="medicare.html">Medicare</a><a href="employee-benefits.html">Employee Benefits</a><a href="business-insurance.html">Business Insurance</a></div>
+<div><img class="footer-logo" src="davila-logo-2026.webp" alt="Davila Insurance Group"><p>Personal insurance guidance for individuals, families, and businesses in the Rio Grande Valley.</p></div>
+<div><h4>Insurance</h4><a href="life-insurance.html">Life Insurance</a><a href="health-insurance.html">Health Insurance</a><a href="medicare.html">Medicare</a><a href="employee-benefits.html">Employee Benefits</a><a href="retirement.html">Retirement &amp; Annuities</a></div>
 <div><h4>Company</h4><a href="about.html">About Us</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a><a href="refer-a-friend.html">Refer a Friend or Family</a></div>
 <div><h4>Get In Touch</h4><a href="tel:+19566301900">956-630-1900</a><p>4132 N 23rd Street<br>McAllen, Texas 78504</p><a href="free-review.html">Free Review</a></div>
 </div>
 <div class="fine">Insurance products and availability vary by carrier, state, eligibility, underwriting, and plan terms. Medicare-related information is educational and plan availability varies. My Premier Plans is a healthcare membership program and is not health insurance. © 2026 Davila Insurance Group.</div>
 </div></footer>
 
-<script>
-const m=document.getElementById('mobile'),n=document.getElementById('navlinks');
-if(m&&n) m.addEventListener('click',function(){n.classList.toggle('open');});
-</script>
+<script>(()=>{const b=document.getElementById('mobile'),n=document.getElementById('navlinks');if(!b||!n)return;const close=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')};b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close menu':'Open menu')});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();b.focus()}});window.addEventListener('resize',()=>{if(innerWidth>900)close()})})();</script>
 </body>
 </html>
