@@ -171,7 +171,7 @@
       });
       const result=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(result.error||'We could not send your request right now.');
-      form.reset();
+      form.reset();emailField.required=false;phoneField.required=false;contactStartedAt=new Date().toISOString();
       status.textContent=followup==='email'
         ? 'Thank you. Your request was sent to our team. An agent will email you.'
         : 'Thank you. Your request was sent to our team. An agent will call you.';
