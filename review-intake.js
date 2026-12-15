@@ -10,11 +10,56 @@
   const started = new Date();
   const quoteLink = new URLSearchParams(location.search).get('quote') === 'employee-benefits';
   const benefits = 'Employee Benefits';
+  const health = 'Health Insurance';
+  const healthReview = !quoteLink && new URLSearchParams(location.search).get('review') === 'health-insurance';
   const supported = ['Life Insurance', 'Health Insurance', 'Medicare', benefits, 'Retirement & Annuities'];
   const general = 'Not sure yet';
   let sending = false;
   let sent = false;
   let submissionId;
+
+  // Keep the health page selection and the language switch in sync without storing contact details.
+  if (healthReview) {
+    const interest = es ? form.querySelector('input[value="Health Insurance"]') : form.elements.interest;
+    const language = document.getElementById(es ? 'review-en' : 'review-es');
+    const otherLanguage = language.getAttribute('href');
+    if (es) {
+      interest.defaultChecked = true;
+      interest.checked = true;
+    } else {
+      const option = Array.from(interest.options).find(item => item.value === health);
+      if (option) option.defaultSelected = true;
+      interest.value = health;
+    }
+    const items = [
+      [es ? '.review-hero h1' : '.page-hero h1', t('Request a free health insurance review', 'Solicita una revisión gratuita de tu seguro médico')],
+      [es ? '.review-hero .lead' : '.page-hero p', t('Our McAllen team can help you compare individual and family plans in English or Spanish.', 'Nuestro equipo de McAllen te ayuda a comparar planes individuales y familiares en español o inglés.')],
+      [es ? '.review-card h2' : '.form-card h2', t('How can we reach you?', '¿Cómo podemos comunicarnos contigo?')],
+      [es ? '.review-card > p' : '.form-card > p', t('Health insurance is selected. You can change it below. Please leave out medical details and policy numbers.', 'Ya seleccionamos seguro médico. Puedes cambiar la opción abajo. No incluyas información médica ni números de póliza.')],
+      ['[data-review-intake] button[type="submit"]', t('Request My Health Insurance Review', 'Solicitar revisión de seguro médico')],
+      ...(es ? [
+        ['.contact-card h2', '¿Prefieres hablar por teléfono?'],
+        ['.contact-card p', 'Llámanos para conversar sobre seguro médico individual y familiar.']
+      ] : [])
+    ].map(([selector, text]) => {
+      const node = document.querySelector(selector);
+      return node && {node, text, original: Array.from(node.childNodes)};
+    }).filter(Boolean);
+    function displayHealthReview() {
+      const selected = es ? interest.checked : interest.value === health;
+      language.href = otherLanguage + (selected ? '?review=health-insurance' : '');
+      items.forEach(({node, text, original}) => {
+        if (selected) node.textContent = text;
+        else node.replaceChildren(...original);
+      });
+    }
+    form.addEventListener('change', event => {
+      if (event.target === interest || event.target.name === 'products_of_interest') displayHealthReview();
+    });
+    form.addEventListener('reset', () => queueMicrotask(displayHealthReview));
+    window.addEventListener('pageshow', displayHealthReview);
+    displayHealthReview();
+  }
 
   function newId() {
     if (crypto.randomUUID) return crypto.randomUUID();
@@ -50,7 +95,9 @@
     const choices = es ? data.getAll('products_of_interest') : [read('interest')].filter(Boolean);
     const quote = quoteLink && choices.includes(benefits);
     // The CRM has one primary product. Preserve every additional selection in notes.
-    const interest = quote ? benefits : choices.find(value => supported.includes(value)) || general;
+    const interest = quote ? benefits
+      : healthReview && choices.includes(health) ? health
+      : choices.find(value => supported.includes(value)) || general;
     const notes = [];
     if (es) notes.push('Preferred language: Spanish.');
     if (quote) notes.push('Employee benefits quote request.');

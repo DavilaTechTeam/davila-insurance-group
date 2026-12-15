@@ -1,0 +1,23 @@
+.premium-compare[hidden]{display:none}
+.premium-compare{--action:#5a20a8;min-width:0;background:#fff;color:#10233f;border:1px solid #dfdfe9;padding:clamp(20px,2.5vw,32px);border-radius:20px;box-shadow:0 12px 34px #0b203a0e}
+html[lang=en] .premium-compare{--action:#145e9f}
+.premium-compare h2{font:700 clamp(22px,2.15vw,28px)/1.17 system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 6px;color:#092849}
+.premium-compare .premium-help{font:400 14px/1.5 system-ui,sans-serif;margin:0 0 16px;color:#49576a}
+.premium-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.premium-row .premium-plan{min-width:0;font:700 14px/1.5 system-ui,sans-serif;color:#253952}
+.premium-input{display:flex;align-items:center;gap:6px;font-size:17px;border:1px solid #aab9cc;border-radius:9px;padding:0 12px;color:#44566b;margin:5px 0 8px;background:#fff}
+.premium-input:focus-within{outline:3px solid var(--action);outline-offset:2px}
+.premium-input input{width:100%;min-width:0;min-height:44px;padding:0;border:0;box-shadow:none;background:transparent;font:600 18px/1.35 system-ui,sans-serif;color:#0d2542}
+.premium-input input:focus{outline:none}
+.premium-input input[aria-invalid=true]{color:#a13619}
+.premium-row small{display:block;font-size:13px;color:#516173;font-weight:500;margin:0}
+.premium-row [data-year]{display:block;font-size:clamp(16px,1.5vw,20px);color:#0a2d53;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.premium-compare [data-difference]{background:#eff5fa;color:#102f50;border-radius:10px;border-left:4px solid var(--action);padding:12px 15px;font:650 15px/1.45 system-ui,sans-serif;margin:16px 0 8px;overflow-wrap:anywhere}
+.premium-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px}
+.premium-controls button{background:transparent;color:var(--action);font:650 14px/1.4 system-ui,sans-serif;border:0;padding:9px 0;min-height:42px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.premium-compare .premium-limit{color:#506175;font:400 13px/1.45 system-ui,sans-serif;margin:4px 0 0}
+.health-hero .actions .text-link{font-size:16px}
+.health-hero .crumb{margin-bottom:13px}
+.health-hero .button{padding-inline:16px}
+@media(max-width:900px){.health-hero .hero-grid{grid-template-columns:1fr;gap:28px}.premium-compare{width:100%;max-width:620px}.health-hero .eyebrow{font-size:12px}}
+@media(max-width:410px){.premium-row{gap:10px}.premium-compare{padding:16px}.premium-input{padding:0 8px}}
